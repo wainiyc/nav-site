@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>前台样式方案对比 · 个人导航站</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#121827;--line:rgba(150,170,220,.14);--text:#e9eefc;--sub:#8a95b3;--mint:#5eead4;--violet:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(800px 500px at 80% -10%,rgba(109,94,252,.16),transparent),radial-gradient(700px 500px at 0% 30%,rgba(14,165,233,.12),transparent),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.head{max-width:1180px;margin:0 auto;padding:44px 20px 12px}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--mint);font-weight:800}
+.head h1{margin:10px 0 8px;font-size:clamp(28px,5vw,44px);font-weight:850;letter-spacing:-.04em;background:linear-gradient(100deg,#fff,#a5f3fc 50%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{margin:0;color:var(--sub);font-size:14px;line-height:1.8}
+.head .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tag{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#a9b4d0;font-size:12px}
+.tag b{color:var(--mint)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.item{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);transition:transform .25s,border-color .25s,box-shadow .25s}
+.item:hover{transform:translateY(-5px);border-color:rgba(94,234,212,.5);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.shot{position:relative;height:206px;overflow:hidden;background:#0a0e18;border-bottom:1px solid var(--line)}
+.shot iframe{position:absolute;top:0;left:0;width:1280px;height:824px;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none}
+.shot .no{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border-radius:7px;background:rgba(6,10,20,.86);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--mint);font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.info{padding:16px 18px 18px}
+.info h2{margin:0 0 5px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.info h2 span{font-size:11px;font-weight:700;color:var(--mint);border:1px solid rgba(94,234,212,.3);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.info p{margin:0;color:var(--sub);font-size:13px;line-height:1.7;min-height:44px}
+.open{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--mint);font-size:13px;font-weight:700}
+.item:hover .open{text-decoration:underline}
+.compare{margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.compare h2{margin:0;padding:18px 20px;font-size:16px;border-bottom:1px solid var(--line)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid rgba(150,170,220,.08)}
+th{color:var(--sub);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.02)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:750;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.note{margin-top:26px;padding:18px 20px;border:1px dashed rgba(167,139,250,.35);border-radius:14px;background:rgba(167,139,250,.05);color:#b9c2dc;font-size:13px;line-height:1.9}
+.note b{color:var(--violet)}
+.note code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px;font-size:12px}
+@media(max-width:640px){.head{padding:28px 14px 8px}.wrap{padding:14px 12px 50px}.grid{grid-template-columns:1fr}.shot{height:190px}.shot iframe{transform:scale(.24)}}
+</style>
+</head>
+<body>
+<div class="head">
+  <span class="kicker">STYLE PROPOSALS / 前台视觉提案</span>
+  <h1>选一个你喜欢的方向</h1>
+  <p>5 套独立可运行的前台样式，统一示例数据、统一交互（搜索过滤 / 分类快捷滚动 / 回到顶部 / 移动端适配）。<br>缩略图为真实页面渲染，点击卡片可在新标签打开完整预览。</p>
+  <div class="meta"><span class="tag"><b>5</b> 套方案</span><span class="tag"><b>100%</b> 原生 CSS / JS</span><span class="tag">深浅 <b>3 : 2</b></span><span class="tag">已适配 <b>手机 / 平板 / 桌面</b></span></div>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+    <a class="item" href="01-neon-space.html" target="_blank">
+      <div class="shot"><span class="no">01 / NEON</span><iframe src="01-neon-space.html" loading="lazy" title="霓虹深空预览"></iframe></div>
+      <div class="info"><h2>霓虹深空 <span>深色 · 酷炫</span></h2><p>深空蓝底 + 透视网格 + 霓虹青紫渐变，卡片扫光与发光边框，视觉冲击最强。</p><span class="open">打开完整预览 ↗</span></div>
+    </a>
+
+    <a class="item" href="02-aurora-glass.html" target="_blank">
+      <div class="shot"><span class="no">02 / GLASS</span><iframe src="02-aurora-glass.html" loading="lazy" title="极光玻璃预览"></iframe></div>
+      <div class="info"><h2>极光玻璃 <span>浅色 · 轻盈</span></h2><p>流动极光背景配毛玻璃卡片，白色高光与柔和阴影，明亮高级、久看不累。</p><span class="open">打开完整预览 ↗</span></div>
+    </a>
+
+    <a class="item" href="03-cyber-hud.html" target="_blank">
+      <div class="shot"><span class="no">03 / HUD</span><iframe src="03-cyber-hud.html" loading="lazy" title="赛博终端预览"></iframe></div>
+      <div class="info"><h2>赛博终端 <span>深色 · 硬核</span></h2><p>CRT 扫描线 + 等宽字体 + 切角描边与实时时钟，极客气质拉满，科技感最纯粹。</p><span class="open">打开完整预览 ↗</span></div>
+    </a>
+
+    <a class="item" href="04-bento-grid.html" target="_blank">
+      <div class="shot"><span class="no">04 / BENTO</span><iframe src="04-bento-grid.html" loading="lazy" title="方格矩阵预览"></iframe></div>
+      <div class="info"><h2>方格矩阵 <span>浅色 · 现代</span></h2><p>大小不一的 Bento 方格，深色主卡 + 彩色装饰块，克制精致，信息密度最舒适。</p><span class="open">打开完整预览 ↗</span></div>
+    </a>
+
+    <a class="item" href="05-orbital-dark.html" target="_blank">
+      <div class="shot"><span class="no">05 / ORBIT</span><iframe src="05-orbital-dark.html" loading="lazy" title="星轨暗夜预览"></iframe></div>
+      <div class="info"><h2>星轨暗夜 <span>深色 · 沉稳</span></h2><p>星空 + 三层旋转轨道，圆形图标带虚线光环，渐变描边卡片，未来感且不张扬。</p><span class="open">打开完整预览 ↗</span></div>
+    </a>
+  </div>
+
+  <div class="compare">
+    <h2>快速对照</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>方案</th><th>主色调</th><th>氛围</th><th>视觉重心</th><th>更适合</th></tr></thead>
+        <tbody>
+          <tr><td><i class="dot" style="background:#4de8ff"></i>01 霓虹深空</td><td>深蓝 / 青 / 紫</td><td>酷炫、电竞</td><td>扫光卡片 + 透视网格</td><td>想要强烈第一印象</td></tr>
+          <tr><td><i class="dot" style="background:#c4b5fd"></i>02 极光玻璃</td><td>浅粉 / 紫 / 青</td><td>轻盈、高级</td><td>毛玻璃 + 流动极光</td><td>明亮清爽、长时间使用</td></tr>
+          <tr><td><i class="dot" style="background:#2dd4a8"></i>03 赛博终端</td><td>黑 / 荧光绿</td><td>硬核、极客</td><td>扫描线 + 等宽字 + 角标</td><td>开发者个人主页</td></tr>
+          <tr><td><i class="dot" style="background:#ff6b35"></i>04 方格矩阵</td><td>浅灰 / 橙 / 蓝</td><td>现代、克制</td><td>Bento 不等宽卡片</td><td>实用优先、内容较多</td></tr>
+          <tr><td><i class="dot" style="background:#a78bfa"></i>05 星轨暗夜</td><td>深蓝 / 青 / 金</td><td>沉稳、未来</td><td>旋转轨道 + 渐变描边</td><td>科技商务、低调质感</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>选定后如何开发：</b>每个 HTML 都是自包含单文件，样式集中在 <code>&lt;style&gt;</code>、示例数据在脚本顶部的 <code>SITES</code> / <code>CATS</code> 数组。
+    确定方案后，把该文件的 <code>&lt;style&gt;</code> 与卡片渲染结构移植到现有 <code>index.php</code>，用 PHP 查询出的分类与站点替换示例数组即可；
+    搜索、快捷滚动、回到顶部等交互逻辑可直接复用。也可以先告诉我方案编号，我直接帮你完成移植。
+  </div>
+</div>
+</body>
+</html>

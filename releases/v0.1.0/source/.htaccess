@@ -1,0 +1,15 @@
+# 根目录 Apache 规则（宝塔 Apache 环境可直接使用；Nginx 见 nginx.conf.example）
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(install\.lock|.*\.md|.*\.zip|.*\.example|.*\.sql)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(install\.lock|.*\.md|.*\.zip|.*\.example|.*\.sql)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

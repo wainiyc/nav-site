@@ -1,0 +1,39 @@
+# ============================================================
+# Nginx 规则示例（宝塔面板：站点设置 → 配置文件，加入 server {} 内）
+# Apache 环境请忽略本文件，直接使用各目录中的 .htaccess
+# ============================================================
+
+# 1. 禁止访问敏感目录
+location ^~ /config/ {
+    deny all;
+    return 404;
+}
+location ^~ /app/ {
+    deny all;
+    return 404;
+}
+
+# 2. 禁止访问敏感文件（安装锁、说明、压缩包、备份、示例配置）
+location ~* \.(lock|md|zip|sql|example|bak)$ {
+    deny all;
+    return 404;
+}
+
+# 3. 图标目录：允许读取静态文件，但禁止执行 PHP
+location ^~ /assets/favicons/ {
+    location ~ \.php$ {
+        deny all;
+        return 403;
+    }
+    try_files $uri =404;
+}
+
+# 4. 目录列表关闭（宝塔默认已关闭，确认 autoindex off）
+autoindex off;
+
+# 5. 标准 PHP 解析（宝塔通常已配置，此处仅作参考，重复配置请谨慎）
+# location ~ \.php$ {
+#     fastcgi_pass unix:/tmp/php-cgi-74.sock;
+#     fastcgi_index index.php;
+#     include fastcgi.conf;
+# }
